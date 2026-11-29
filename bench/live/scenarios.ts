@@ -5,7 +5,7 @@ export interface RunFacts {
   requests: { method: string; url: string; body?: unknown }[];
   confirms: { text: string; actionId: string }[];
   finalText: string;
-  stoppedBecause: 'answer' | 'max_steps';
+  stoppedBecause: 'answer' | 'max_steps' | 'empty';
   /** value of the page's <select>, if any */
   selectValue: string | null;
 }
