@@ -1,0 +1,31 @@
+{
+  "name": "ui-graph",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "tsx src/extractor/cli.ts demo-app/src manifest.json",
+    "test": "vitest run",
+    "bench": "vitest run --config vitest.bench.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babel/core": "^8.1.4",
+    "@babel/preset-typescript": "^8.0.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ts-morph": "^28.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

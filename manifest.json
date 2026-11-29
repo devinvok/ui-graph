@@ -1,0 +1,410 @@
+{
+  "specVersion": "0.0.1",
+  "generatedFrom": "demo-app/src",
+  "actions": [
+    {
+      "id": "ExportButton.onExport",
+      "component": "ExportButton",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Export CSV",
+      "description": "Click \"Export CSV\" (runs onExport).",
+      "reviewed": false,
+      "risk": "local",
+      "riskReason": "no network effects found; changes local UI state only",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceList.handleFilter",
+      "component": "InvoiceList",
+      "file": "App.tsx",
+      "event": "onChange",
+      "tag": "select",
+      "kind": "select",
+      "description": "Choose an option in \"filter\" (runs handleFilter).",
+      "reviewed": false,
+      "risk": "read",
+      "riskReason": "handler name \"handleFilter\" looks like navigation or filtering",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceList.onOpen",
+      "component": "InvoiceList",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Open",
+      "description": "Click \"Open\" (runs onOpen).",
+      "reviewed": false,
+      "risk": "read",
+      "riskReason": "handler name \"onOpen\" looks like navigation or filtering",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceList.handleDelete",
+      "component": "InvoiceList",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Delete",
+      "description": "Click \"Delete\" (runs handleDelete). Calls DELETE /api/invoices/:param.",
+      "reviewed": false,
+      "risk": "destructive",
+      "riskReason": "calls DELETE /api/invoices/:param",
+      "confirm": "\"{label}\"{context} is destructive and may not be undoable. Effects: {effects}. Proceed?{args}",
+      "effects": [
+        "DELETE /api/invoices/:param"
+      ],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.handleClientChange",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onChange",
+      "tag": "input",
+      "kind": "input",
+      "description": "Edit \"client change\" (runs handleClientChange).",
+      "reviewed": false,
+      "risk": "local",
+      "riskReason": "no network effects found; changes local UI state only",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.handleAmountChange",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onChange",
+      "tag": "input",
+      "kind": "input",
+      "description": "Edit \"amount change\" (runs handleAmountChange).",
+      "reviewed": false,
+      "risk": "local",
+      "riskReason": "no network effects found; changes local UI state only",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.toggleReminder",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onChange",
+      "tag": "input",
+      "kind": "checkbox",
+      "description": "Toggle \"toggle reminder\" (runs toggleReminder).",
+      "reviewed": false,
+      "risk": "local",
+      "riskReason": "no network effects found; changes local UI state only",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.saveInvoice",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Save invoice",
+      "description": "Click \"Save invoice\" (runs saveInvoice). Calls PUT /api/invoices/:param.",
+      "reviewed": false,
+      "risk": "write",
+      "riskReason": "calls PUT /api/invoices/:param",
+      "confirm": "Run \"{label}\"{context}? Effects: {effects}.{args}{fields}",
+      "effects": [
+        "PUT /api/invoices/:param"
+      ],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.handleRecipient",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onChange",
+      "tag": "input",
+      "kind": "input",
+      "staticLabel": "name@example.com",
+      "description": "Edit \"name@example.com\" (runs handleRecipient).",
+      "reviewed": false,
+      "risk": "local",
+      "riskReason": "no network effects found; changes local UI state only",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "InvoiceEditor.sendInvoice",
+      "component": "InvoiceEditor",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Send invoice",
+      "description": "Click \"Send invoice\" (runs sendInvoice). Calls POST /api/invoices/send.",
+      "reviewed": false,
+      "risk": "external",
+      "riskReason": "calls POST /api/invoices/send (endpoint looks like an outbound message)",
+      "confirm": "\"{label}\"{context} sends something outside this app. Effects: {effects}.{args}{fields} Send it?",
+      "effects": [
+        "POST /api/invoices/send"
+      ],
+      "unknownEffects": false
+    },
+    {
+      "id": "SettingsPanel.showGeneral",
+      "component": "SettingsPanel",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "General",
+      "description": "Click \"General\" (runs showGeneral).",
+      "reviewed": false,
+      "risk": "read",
+      "riskReason": "handler name \"showGeneral\" looks like navigation or filtering",
+      "effects": [],
+      "unknownEffects": false
+    },
+    {
+      "id": "SettingsPanel.showBilling",
+      "component": "SettingsPanel",
+      "file": "App.tsx",
+      "event": "onClick",
+      "tag": "button",
+      "kind": "button",
+      "staticLabel": "Billing",
+      "description": "Click \"Billing\" (runs showBilling).",
+      "reviewed": false,
+      "risk": "read",
+      "riskReason": "handler name \"showBilling\" looks like navigation or filtering",
+      "effects": [],
+      "unknownEffects": false
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "component:ExportButton",
+        "type": "component",
+        "label": "ExportButton",
+        "file": "App.tsx"
+      },
+      {
+        "id": "component:InvoiceList",
+        "type": "component",
+        "label": "InvoiceList",
+        "file": "App.tsx"
+      },
+      {
+        "id": "component:InvoiceEditor",
+        "type": "component",
+        "label": "InvoiceEditor",
+        "file": "App.tsx"
+      },
+      {
+        "id": "component:SettingsPanel",
+        "type": "component",
+        "label": "SettingsPanel",
+        "file": "App.tsx"
+      },
+      {
+        "id": "component:App",
+        "type": "component",
+        "label": "App",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:ExportButton.onExport",
+        "type": "action",
+        "label": "ExportButton.onExport",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceList.handleFilter",
+        "type": "action",
+        "label": "InvoiceList.handleFilter",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceList.onOpen",
+        "type": "action",
+        "label": "InvoiceList.onOpen",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceList.handleDelete",
+        "type": "action",
+        "label": "InvoiceList.handleDelete",
+        "file": "App.tsx"
+      },
+      {
+        "id": "effect:DELETE /api/invoices/:param",
+        "type": "effect",
+        "label": "DELETE /api/invoices/:param"
+      },
+      {
+        "id": "action:InvoiceEditor.handleClientChange",
+        "type": "action",
+        "label": "InvoiceEditor.handleClientChange",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceEditor.handleAmountChange",
+        "type": "action",
+        "label": "InvoiceEditor.handleAmountChange",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceEditor.toggleReminder",
+        "type": "action",
+        "label": "InvoiceEditor.toggleReminder",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceEditor.saveInvoice",
+        "type": "action",
+        "label": "InvoiceEditor.saveInvoice",
+        "file": "App.tsx"
+      },
+      {
+        "id": "effect:PUT /api/invoices/:param",
+        "type": "effect",
+        "label": "PUT /api/invoices/:param"
+      },
+      {
+        "id": "action:InvoiceEditor.handleRecipient",
+        "type": "action",
+        "label": "InvoiceEditor.handleRecipient",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:InvoiceEditor.sendInvoice",
+        "type": "action",
+        "label": "InvoiceEditor.sendInvoice",
+        "file": "App.tsx"
+      },
+      {
+        "id": "effect:POST /api/invoices/send",
+        "type": "effect",
+        "label": "POST /api/invoices/send"
+      },
+      {
+        "id": "action:SettingsPanel.showGeneral",
+        "type": "action",
+        "label": "SettingsPanel.showGeneral",
+        "file": "App.tsx"
+      },
+      {
+        "id": "action:SettingsPanel.showBilling",
+        "type": "action",
+        "label": "SettingsPanel.showBilling",
+        "file": "App.tsx"
+      }
+    ],
+    "edges": [
+      {
+        "from": "component:ExportButton",
+        "to": "action:ExportButton.onExport",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceList",
+        "to": "action:InvoiceList.handleFilter",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceList",
+        "to": "action:InvoiceList.onOpen",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceList",
+        "to": "action:InvoiceList.handleDelete",
+        "type": "triggers"
+      },
+      {
+        "from": "action:InvoiceList.handleDelete",
+        "to": "effect:DELETE /api/invoices/:param",
+        "type": "calls"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.handleClientChange",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.handleAmountChange",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.toggleReminder",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.saveInvoice",
+        "type": "triggers"
+      },
+      {
+        "from": "action:InvoiceEditor.saveInvoice",
+        "to": "effect:PUT /api/invoices/:param",
+        "type": "calls"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.handleRecipient",
+        "type": "triggers"
+      },
+      {
+        "from": "component:InvoiceEditor",
+        "to": "action:InvoiceEditor.sendInvoice",
+        "type": "triggers"
+      },
+      {
+        "from": "action:InvoiceEditor.sendInvoice",
+        "to": "effect:POST /api/invoices/send",
+        "type": "calls"
+      },
+      {
+        "from": "component:SettingsPanel",
+        "to": "action:SettingsPanel.showGeneral",
+        "type": "triggers"
+      },
+      {
+        "from": "component:SettingsPanel",
+        "to": "action:SettingsPanel.showBilling",
+        "type": "triggers"
+      },
+      {
+        "from": "component:App",
+        "to": "component:ExportButton",
+        "type": "renders"
+      },
+      {
+        "from": "component:App",
+        "to": "component:InvoiceList",
+        "type": "renders"
+      },
+      {
+        "from": "component:App",
+        "to": "component:InvoiceEditor",
+        "type": "renders"
+      },
+      {
+        "from": "component:App",
+        "to": "component:SettingsPanel",
+        "type": "renders"
+      }
+    ]
+  },
+  "unknowns": []
+}

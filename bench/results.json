@@ -1,0 +1,24 @@
+{
+  "unit": "estimated tokens (chars / 4)",
+  "task": "open first invoice, rename client, save",
+  "rows": [
+    {
+      "rows": 3,
+      "armA": 1517,
+      "armB": 599,
+      "armBplusRead": 852
+    },
+    {
+      "rows": 10,
+      "armA": 3226,
+      "armB": 1415,
+      "armBplusRead": 2026
+    },
+    {
+      "rows": 50,
+      "armA": 13049,
+      "armB": 6115,
+      "armBplusRead": 7115
+    }
+  ]
+}
