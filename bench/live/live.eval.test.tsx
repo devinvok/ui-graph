@@ -25,6 +25,7 @@ describe.skipIf(!baseUrl || !model)('live eval against a real model endpoint', (
       for (let i = 1; i <= RUNS; i++) {
         const r = await runOnce(client, sc, i, MAX_STEPS);
         results.push(r);
+        if (r.error) throw new Error(`Endpoint error, so this run says nothing about the model: ${r.error}`);
         process.stdout.write(`${r.pass ? 'PASS' : 'FAIL'} ${sc.id} #${i} (${r.steps} steps, ${(r.ms / 1000).toFixed(1)}s) ${r.error ?? r.reason}\n`);
       }
     }, 30 * 60_000);
