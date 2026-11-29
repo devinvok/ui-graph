@@ -7,7 +7,8 @@
     "extract": "tsx src/extractor/cli.ts demo-app/src manifest.json",
     "test": "vitest run",
     "bench": "vitest run --config vitest.bench.config.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:live": "vitest run --config vitest.live.config.ts"
   },
   "dependencies": {
     "@babel/core": "^8.1.4",
