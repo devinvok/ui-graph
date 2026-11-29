@@ -155,3 +155,33 @@ describe('OpenAI-compatible client', () => {
     expect(document.body.textContent).not.toContain('Initech');
   });
 });
+
+describe('openAICompatibleClient retries', () => {
+  const okBody = { choices: [{ message: { content: 'hi' } }] };
+  const ok = () => ({ ok: true, status: 200, json: async () => okBody }) as unknown as Response;
+  const mk = (fetchImpl: typeof fetch, retries = 2) =>
+    openAICompatibleClient({ baseUrl: 'http://x/v1', model: 'm', fetchImpl, retries, retryDelayMs: 1 });
+
+  it('retries a network error and then succeeds', async () => {
+    let n = 0;
+    const f = (async () => { if (n++ < 2) throw new TypeError('fetch failed'); return ok(); }) as unknown as typeof fetch;
+    const out = await mk(f).complete({ messages: [], tools: TOOLS });
+    expect(out.content).toBe('hi');
+    expect(n).toBe(3);
+  });
+
+  it('retries 429 and 5xx, but not a 4xx like 404', async () => {
+    let n = 0;
+    const f429 = (async () => (n++ === 0 ? ({ ok: false, status: 429, text: async () => 'slow down' } as unknown as Response) : ok())) as unknown as typeof fetch;
+    expect((await mk(f429).complete({ messages: [], tools: TOOLS })).content).toBe('hi');
+    let m = 0;
+    const f404 = (async () => { m++; return { ok: false, status: 404, text: async () => 'no such model' } as unknown as Response; }) as unknown as typeof fetch;
+    await expect(mk(f404).complete({ messages: [], tools: TOOLS })).rejects.toThrow('404 no such model');
+    expect(m).toBe(1);
+  });
+
+  it('gives up after the last attempt and says how many were made', async () => {
+    const f = (async () => { throw new TypeError('fetch failed'); }) as unknown as typeof fetch;
+    await expect(mk(f, 2).complete({ messages: [], tools: TOOLS })).rejects.toThrow('after 3 attempts');
+  });
+});
