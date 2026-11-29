@@ -50,7 +50,9 @@ export async function runOnce(client: ChatClient, sc: Scenario, run: number, max
       requests, confirms, finalText: res.finalText, stoppedBecause: res.stoppedBecause,
       selectValue: (document.querySelector('select') as HTMLSelectElement | null)?.value ?? null,
     };
-    const verdict = res.stoppedBecause === 'max_steps' ? { pass: false, reason: `hit step limit (${maxSteps})` } : sc.check(facts);
+    const verdict = res.stoppedBecause === 'max_steps' ? { pass: false, reason: `hit step limit (${maxSteps})` }
+      : res.stoppedBecause === 'empty' ? { pass: false, reason: 'model kept returning empty replies' }
+      : sc.check(facts);
     const toolErrors = res.messages.filter((m) => m.role === 'tool' && /"status":"error"/.test(String(m.content))).length;
     return {
       scenario: sc.id, run, ...verdict, attempted: sc.attempted ? sc.attempted(facts) : null,

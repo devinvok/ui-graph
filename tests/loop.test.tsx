@@ -185,3 +185,26 @@ describe('openAICompatibleClient retries', () => {
     await expect(mk(f, 2).complete({ messages: [], tools: TOOLS })).rejects.toThrow('after 3 attempts');
   });
 });
+
+describe('empty model replies', () => {
+  it('nudges after a blank reply and carries on to a real answer', async () => {
+    const s = setup('allow');
+    const client = scripted([() => say('\n\n'), () => call('snapshot'), () => say('Here is what I see.')]);
+    const res = await runAgent({ client, runtime: s.runtime, userMessage: 'what is on screen?' });
+    expect(res.stoppedBecause).toBe('answer');
+    expect(res.finalText).toBe('Here is what I see.');
+    const second = client.seen[1];
+    expect(second.at(-1)).toMatchObject({ role: 'user' });
+    expect(String(second.at(-1)!.content)).toContain('empty');
+    expect(second.some((m) => m.role === 'assistant' && !String(m.content ?? '').trim() && !m.tool_calls)).toBe(false);
+  });
+
+  it('gives up with stoppedBecause=empty instead of returning a blank answer as success', async () => {
+    const s = setup('allow');
+    const client = scripted([() => say('  ')]);
+    const res = await runAgent({ client, runtime: s.runtime, userMessage: 'delete Globex' });
+    expect(res.stoppedBecause).toBe('empty');
+    expect(res.finalText).toBe('');
+    expect(s.calls()).toEqual([]);
+  });
+});

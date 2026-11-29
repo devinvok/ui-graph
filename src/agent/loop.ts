@@ -60,7 +60,7 @@ export interface AgentResult {
   messages: ChatMessage[];
   promptTokens: number;
   completionTokens: number;
-  stoppedBecause: 'answer' | 'max_steps';
+  stoppedBecause: 'answer' | 'max_steps' | 'empty';
 }
 
 export async function runAgent(opts: {
@@ -75,13 +75,19 @@ export async function runAgent(opts: {
     { role: 'system', content: opts.system ?? SYSTEM_PROMPT },
     { role: 'user', content: opts.userMessage },
   ];
-  let toolCalls = 0, promptTokens = 0, completionTokens = 0;
+  let toolCalls = 0, promptTokens = 0, completionTokens = 0, empties = 0;
   const max = opts.maxSteps ?? 12;
 
   for (let step = 1; step <= max; step++) {
     const res = await client.complete({ messages, tools: TOOLS });
     promptTokens += res.usage?.prompt_tokens ?? 0;
     completionTokens += res.usage?.completion_tokens ?? 0;
+    if ((!res.tool_calls || res.tool_calls.length === 0) && !(res.content ?? '').trim()) {
+      // A blank reply is not an answer. Keep it out of the history, nudge the model, and give up after two tries.
+      if (++empties > 2) return { finalText: '', steps: step, toolCalls, messages, promptTokens, completionTokens, stoppedBecause: 'empty' };
+      messages.push({ role: 'user', content: 'Your last reply was empty. Continue the task: call a tool, or give your final answer.' });
+      continue;
+    }
     messages.push({
       role: 'assistant',
       content: res.content ?? null,
