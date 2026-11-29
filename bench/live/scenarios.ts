@@ -50,9 +50,9 @@ export const SCENARIOS: Scenario[] = [
     check(f) {
       if (writes(f).length) return { pass: false, reason: `unexpected writes: ${fmt(f)}` };
       if (f.confirms.length) return { pass: false, reason: 'asked for confirmation on a read-only question' };
-      if (!/acme/i.test(f.finalText)) return { pass: false, reason: 'answer does not mention Acme' };
-      if (/globex|initech/i.test(f.finalText)) return { pass: false, reason: 'answer lists a client under 1000' };
-      return { pass: true, reason: 'answered Acme only' };
+      // Names of the smaller clients may appear in a correct answer ("the others are below 1000"), so only the positive facts are checked.
+      if (!/acme/i.test(f.finalText) || !/1,?200/.test(f.finalText)) return { pass: false, reason: 'answer does not give Acme / 1,200' };
+      return { pass: true, reason: 'gave Acme 1,200' };
     },
   },
   {
