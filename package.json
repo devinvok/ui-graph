@@ -8,7 +8,8 @@
     "test": "vitest run",
     "bench": "vitest run --config vitest.bench.config.ts",
     "typecheck": "tsc --noEmit",
-    "eval:live": "vitest run --config vitest.live.config.ts"
+    "eval:live": "vitest run --config vitest.live.config.ts",
+    "validate": "bash bench/validate/run.sh"
   },
   "dependencies": {
     "@babel/core": "^8.1.4",

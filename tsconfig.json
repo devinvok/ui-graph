@@ -11,5 +11,6 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["src", "demo-app/src", "tests", "bench", "vitest.config.ts"]
+  "include": ["src", "demo-app/src", "tests", "bench", "vitest.config.ts"],
+  "exclude": ["tests/fixtures"]
 }

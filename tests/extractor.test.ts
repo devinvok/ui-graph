@@ -128,3 +128,59 @@ describe('library calls are never silently safe', () => {
     expect(get('Plain.onClick').risk).toBe('local');
   });
 });
+
+describe('patterns from real apps (path aliases, axios, react-query, hooks, redux, router)', () => {
+  const real = extract(path.resolve('tests/fixtures/real-patterns'));
+  const get = (id: string) => real.actions.find((a) => a.id === id)!;
+
+  it('resolves tsconfig path aliases that come through "extends"', () => {
+    expect(get('Remove.handleTap').risk).toBe('destructive'); // only reachable through "@/hooks/useItems" -> "@/api/client"
+  });
+  it('sees axios verbs, including through axios.create(), and takes the method from the verb', () => {
+    expect(get('Remove.handleTap').effects.some((e) => String(e).startsWith('DELETE /items'))).toBe(true);
+  });
+  it('follows react-query mutate -> hook -> mutationFn -> api, so the risk comes from the effect, not the name', () => {
+    expect(get('Remove.handleTap').riskReason).toContain('DELETE');
+  });
+  it('does not treat URLSearchParams.delete() as an HTTP delete', () => {
+    expect(get('Paging.handleClearPage').risk).not.toBe('destructive');
+    expect(get('Paging.handleClearPage').risk).not.toBe('write');
+  });
+  it('does not call a fully traced local handler destructive just because of its name (removeTag)', () => {
+    expect(get('Tags.removeTag').risk).toBe('local');
+  });
+  it('treats a setter returned by one of our own hooks as local when the hook has no effects', () => {
+    expect(get('Typing.onChange').risk).toBe('local');
+  });
+  it('keeps login/logout/register at write even when only client state changes', () => {
+    expect(get('Session.handleLogout').risk).toBe('write');
+  });
+  it('browser storage: auth-looking keys are writes, a literal theme key is local', () => {
+    expect(get('Session.dropSession').risk).toBe('write');
+    expect(get('Session.toggleTheme').risk).toBe('local');
+  });
+  it('FOLLOWS BOTH BRANCHES of (cond ? a : b)(x) instead of skipping the call', () => {
+    const a = get('Follow.toggle');
+    expect(a.risk).toBe('destructive'); // unfollowUser is a DELETE in one branch
+    expect(a.effects.map(String).join()).toContain('POST /profiles');
+  });
+  it('FAILS CLOSED on calls it cannot follow, e.g. fns[0](x)', () => {
+    const a = get('Follow.dynamic');
+    expect(a.unknownEffects).toBe(true);
+    expect(a.risk).not.toBe('local');
+    expect(a.risk).not.toBe('read');
+  });
+  it('redux: dispatching a createSlice action is local, dispatching a createAsyncThunk traces its payload function', () => {
+    expect(get('Reduxy.typed').risk).toBe('local');
+    expect(get('Reduxy.wipe').risk).toBe('destructive');
+  });
+  it('react-router submit(..., { method: "delete" }) is a destructive effect', () => {
+    expect(get('Routed.handleTrash').risk).toBe('destructive');
+  });
+  it('Formik: handleChange from the <Formik> render prop is local form state', () => {
+    expect(get('ItemModal.handleChange').risk).toBe('local');
+  });
+  it('form.handleSubmit(onValid) analyses onValid', () => {
+    expect(get('Valid.onSubmit').risk).toBe('write');
+  });
+});

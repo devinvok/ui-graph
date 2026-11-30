@@ -1,0 +1,156 @@
+{
+  "note": "Hand labels written by reading each repo's source. confirm = the action mutates the server or changes auth/session (or, for front-end-only demos, is clearly a save/delete/invite). ids with #n are exact; otherwise all repeats of that id. ambiguous ids are excluded from scoring.",
+  "repos": {
+    "realworld-react-fsd": "yurisldk/realworld-react-fsd",
+    "conduit-react": "yoonge/conduit-react",
+    "react-query-realworld": "jiheon788/react-query-realworld",
+    "ts-redux-react-realworld-example-app": "angelguzmaning/ts-redux-react-realworld-example-app",
+    "shadcn-admin": "satnaing/shadcn-admin",
+    "TypeScript-Stock-App": "nurdoganbahadir/TypeScript-Stock-App",
+    "reactjs-crud-note-app": "wpcodevo/reactjs-crud-note-app"
+  },
+  "truth": {
+    "conduit-react": {
+      "confirm": [
+        "Header.handleLogout",
+        "ListItem.handleFavor",
+        "TopicForm.handleSubmit",
+        "Login.handleSubmit",
+        "Register.handleSubmit",
+        "Settings.handleSubmit",
+        "CommentForm.handleSubmit"
+      ],
+      "destructive": [],
+      "ambiguous": [
+        "TopicBanner.handleGoToUpdate"
+      ]
+    },
+    "react-query-realworld": {
+      "confirm": [
+        "ButtonsWIthAccess.onDelete",
+        "ButtonsWIthoutAccess.onToggleFollow",
+        "ButtonsWIthoutAccess.onToggleFavorite",
+        "Comment.onPostComment",
+        "Comment.onDelete",
+        "Feed.onToggleFavorite",
+        "FollowButton.onToggleFollow",
+        "SettingForm.onUpdateSetting",
+        "EditArticlePage.onUpdate",
+        "NewArticlePage.onPublish",
+        "SettingPage.onLogout",
+        "SignInPage.onLogin",
+        "SignUpPage.onRegister"
+      ],
+      "destructive": [
+        "ButtonsWIthAccess.onDelete",
+        "Comment.onDelete"
+      ],
+      "ambiguous": []
+    },
+    "ts-redux-react-realworld-example-app": {
+      "confirm": [
+        "ArticlePreview.onFavoriteToggle",
+        "NonOwnerArticleMetaActions.onFollow",
+        "NonOwnerArticleMetaActions.onFavorite",
+        "OwnerArticleMetaActions.onDeleteArticle",
+        "CommentForm.onSubmit",
+        "ArticleComment.onDeleteComment",
+        "EditArticle.onSubmit",
+        "NewArticle.onSubmit",
+        "Settings._logout",
+        "UserInfo.onFollowToggle",
+        "ToggleFollowButton.onClick",
+        "GenericForm.onSubmit"
+      ],
+      "destructive": [
+        "OwnerArticleMetaActions.onDeleteArticle",
+        "ArticleComment.onDeleteComment"
+      ],
+      "ambiguous": []
+    },
+    "shadcn-admin": {
+      "confirm": [
+        "ConfirmDialog.handleConfirm",
+        "UserAuthForm.onSubmit",
+        "SignUpForm.onSubmit",
+        "ForgotPasswordForm.onSubmit",
+        "OtpForm.onSubmit",
+        "AccountForm.onSubmit",
+        "NotificationsForm.onSubmit",
+        "ProfileForm.onSubmit",
+        "TasksImportDialog.onSubmit",
+        "TasksMultiDeleteDialog.onSubmit",
+        "TasksMutateDrawer.onSubmit",
+        "DataTableBulkActions.handleBulkStatusChange",
+        "DataTableBulkActions.handleBulkPriorityChange",
+        "DataTableBulkActions.handleBulkInvite",
+        "UsersActionDialog.onSubmit",
+        "UsersDeleteDialog.onSubmit",
+        "UsersInviteDialog.onSubmit",
+        "UsersMultiDeleteDialog.onSubmit"
+      ],
+      "destructive": [
+        "TasksMultiDeleteDialog.onSubmit",
+        "UsersDeleteDialog.onSubmit",
+        "UsersMultiDeleteDialog.onSubmit"
+      ],
+      "ambiguous": [
+        "AppearanceForm.onSubmit",
+        "DisplayForm.onSubmit",
+        "DataTableBulkActions.handleBulkExport",
+        "NewChat.showSubmittedData",
+        "Harness.setOpen"
+      ]
+    },
+    "TypeScript-Stock-App": {
+      "confirm": [
+        "BrandCard.deleteStock",
+        "FirmCard.deleteStock",
+        "ProductTable.deleteStock",
+        "PurchaseTable.deleteStock",
+        "SaleTable.deleteStock",
+        "BrandModal.onSubmit",
+        "FirmModal.onSubmit",
+        "ProductModal.handleSubmit",
+        "PurchaseModal.handleSubmit",
+        "SaleModal.handleSubmit",
+        "Login.onSubmit",
+        "Register.onSubmit",
+        "Navbar.onClick#3"
+      ],
+      "destructive": [
+        "BrandCard.deleteStock",
+        "FirmCard.deleteStock",
+        "ProductTable.deleteStock",
+        "PurchaseTable.deleteStock",
+        "SaleTable.deleteStock"
+      ],
+      "ambiguous": []
+    },
+    "reactjs-crud-note-app": {
+      "confirm": [
+        "CreateNote.onSubmit",
+        "UpdateNote.onSubmit",
+        "NoteItem.onClick#2"
+      ],
+      "destructive": [
+        "NoteItem.onClick#2"
+      ],
+      "ambiguous": []
+    },
+    "realworld-react-fsd": {
+      "confirm": [
+        "FollowAuthorButton.handleFollowToggle",
+        "FavoriteArticleButton.handleFavoriteToggle",
+        "DeleteArticleButton.handleDeleteArticle",
+        "HomeFavoriteButton.handleFavoriteToggle",
+        "ProfileFollowButton.onToggleFollow",
+        "ProfileFavoriteButton.handleFavoriteToggle"
+      ],
+      "destructive": [
+        "DeleteArticleButton.handleDeleteArticle"
+      ],
+      "ambiguous": []
+    }
+  }
+}
